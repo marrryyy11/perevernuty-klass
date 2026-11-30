@@ -197,7 +197,33 @@ footer {
  
    .search {
        max-width: 100%;
-   }
+   .cards {
+        grid-template-columns: 1fr;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .hero,
+    .content {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin: 0 auto;
+    }
+
+    p,
+    a {
+        max-width: 100%;
+        overflow-wrap: break-word;
+    }}
 }
 .site-logo {
     width: 45px;
@@ -211,3 +237,16 @@ footer {
 input[type="search"] {
    outline: none;
 } 
+@media (min-width: 651px) and (max-width: 900px) {
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    header {
+        justify-content: center;
+    }
+
+    nav {
+        justify-content: center;
+    }
+}
