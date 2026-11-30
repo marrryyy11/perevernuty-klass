@@ -185,7 +185,7 @@ footer {
    color: #85899a;
 }
  
-max-width: 650px {
+@media (max-width: 650px) {
    header {
        justify-content: center;
    }
@@ -204,4 +204,10 @@ max-width: 650px {
     height: 45px;
     flex-shrink: 0;
 }
- 
+#main-title {
+   letter-spacing: 1px;
+}
+
+input[type="search"] {
+   outline: none;
+} 
