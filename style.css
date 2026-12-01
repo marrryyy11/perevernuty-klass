@@ -72,14 +72,14 @@ nav a.active {
 
 .search-icon {
     position: absolute;
-    right: 13px;
-    width: 18px;
-    height: 18px;
-    fill: none;
-    stroke: #6478df;
-    stroke-width: 2;
-    stroke-linecap: round;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #6478df;
+    display: flex;
+    align-items: center;
     pointer-events: none;
+}
 }
 .hero {
    padding: 45px 6%;
