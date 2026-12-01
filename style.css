@@ -270,10 +270,16 @@ input[type="search"] {
         justify-content: center;
     }
 }
-.search-box {
-    position: relative;
+.search-icon {
+    position: absolute;
+    right: 14px;
+    top: 0;
+    bottom: 0;
     display: flex;
     align-items: center;
+    color: #6478df;
+    pointer-events: none;
+}
 }
 
 .search {
