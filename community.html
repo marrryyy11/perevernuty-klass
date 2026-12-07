@@ -1,132 +1,70 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Сообщество — Перевёрнутый класс</title>
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сообщество - Перевёрнутый класс</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f0fcff; }
+        .navbar { background-color: #0dcaf0 !important; }
+        .navbar-brand, .nav-link { color: #212529 !important; }
+        h1 { color: #0aa2c0; }
+        footer { background-color: #0dcaf0 !important; color: #212529; }
+        .btn-custom { background-color: #0dcaf0; color: #212529; border: none; }
+        .btn-custom:hover { background-color: #0bacce; color: #212529; }
+    </style>
 </head>
 <body>
- 
-<header>
-   <div class="logo">
-       <svg viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
-           <defs>
-               <linearGradient id="logoGradient" x1="0" y1="1" x2="1" y2="0">
-                   <stop offset="0%" stop-color="#6559c7"/>
-                   <stop offset="100%" stop-color="#35bfd0"/>
-               </linearGradient>
-           </defs>
-           <path d="M10 7 V41 H43 V8 H29" fill="none" stroke="url(#logoGradient)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-           <circle cx="26" cy="25" r="11" fill="none" stroke="url(#logoGradient)" stroke-width="4"/>
-           <path d="M23 19 L32 25 L23 31 Z" fill="#655fc4"/>
-       </svg>
-       <span>Перевёрнутый класс</span>
-   </div>
-   <nav>
-       <a href="index.html">Главная</a>
-       <a href="theory.html">Теория</a>
-       <a href="practice.html">Практика</a>
-       <a href="calendar.html">Календарь</a>
-       <a class="active" href="community.html">Сообщество</a>
-       <a href="feedback.html">Обратная связь</a>
-   </nav>
-  <div class="search-box">
-    <input class="search" type="search" placeholder="Поиск...">
-    <span class="search-icon">⌕</span>
-</div>
-</header>
-<main class="content">
 
-    <section class="hero">
-        <h1>Наше сообщество</h1>
-        <p>
-            Добро пожаловать в наше учебное сообщество!
-            Здесь ученики могут делиться знаниями,
-            задавать вопросы и помогать друг другу.
-        </p>
-        <p>
-            Учись, общайся и делись своими идеями!
-        </p>
-    </section>
-
-    <h2>Наши возможности</h2>
-
-   
-<section class="cards">
-
-    <article class="card">
-        <div class="card-content">
-            <h2>Обмен знаниями</h2>
-            <p>
-                Делитесь учебными материалами,
-                полезными ссылками и интересными находками.
-            </p>
-            <a href="theory.html">Изучить теорию</a>
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Перевёрнутый класс</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Главная</a></li>
+                    <li class="nav-item"><a class="nav-link" href="theory.html">Теория</a></li>
+                    <li class="nav-item"><a class="nav-link" href="practice.html">Практика</a></li>
+                    <li class="nav-item"><a class="nav-link" href="calendar.html">Календарь</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="community.html">Сообщество</a></li>
+                </ul>
+            </div>
         </div>
-    </article>
+    </nav>
 
-    <article class="card">
-        <div class="card-content">
-            <h2>Обсуждение идей</h2>
-            <p>
-                Предлагайте новые идеи, обсуждайте вопросы
-                и делитесь собственным опытом обучения.
-            </p>
-            <a href="feedback.html">Написать нам</a>
+    <div class="container mt-5">
+        <h1 class="mb-4">Сообщество</h1>
+        <p class="lead">Общайся, делись идеями и учись вместе с другими.</p>
+        <div class="row mt-4">
+            <div class="col-md-6 mb-3">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <h5 class="card-title text-info">Форум</h5>
+                        <p class="card-text">Задавайте вопросы и обсуждайте темы с другими студентами.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <h5 class="card-title text-info">Чат</h5>
+                        <p class="card-text">Общайтесь в реальном времени и делитесь находками.</p>
+                    </div>
+                </div>
+            </div>
         </div>
-    </article>
+        <a href="index.html" class="btn btn-custom mt-3">← Назад на главную</a>
+    </div>
 
-    <article class="card">
-        <div class="card-content">
-            <h2>Совместное обучение</h2>
-            <p>
-                Учитесь вместе, поддерживайте друг друга
-                и достигайте образовательных целей.
-            </p>
-            <a href="practice.html">Начать практику</a>
+    <footer class="text-center py-3 mt-5">
+        <div class="container">
+            <p class="mb-0">&copy; 2026 Перевёрнутый класс. Все права защищены.</p>
         </div>
-    </article>
+    </footer>
 
-    <article class="card">
-        <div class="card-content">
-            <h2>Полезные советы</h2>
-            <p>
-                Знакомьтесь с рекомендациями
-                по организации самостоятельной работы.
-            </p>
-        </div>
-    </article>
-
-</section>
-
-
-    <section class="content-card">
-        <h2>Правила нашего сообщества</h2>
-        <ul>
-            <li>Уважайте мнение каждого участника.</li>
-            <li>Будьте вежливы и доброжелательны.</li>
-            <li>Делитесь полезной и достоверной информацией.</li>
-            <li>Не бойтесь задавать вопросы.</li>
-            <li>Помогайте другим и поддерживайте их успехи.</li>
-        </ul>
-    </section>
-
-    <section class="content-card">
-        <h2>Вместе учиться интереснее!</h2>
-        <p>
-            Перевёрнутый класс — это не только новый подход
-            к обучению, но и возможность стать частью
-            активного образовательного сообщества.
-        </p>
-        <a href="feedback.html" class="button">
-            Связаться с нами
-        </a>
-    </section>
-
-</main>
-</main>
- 
-<footer>© 2026 «Перевёрнутый класс»</footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
