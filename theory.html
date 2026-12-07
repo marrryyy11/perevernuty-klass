@@ -6,13 +6,17 @@
     <title>Теория - Перевёрнутый класс</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
-        body { background-color: #f8f9fa; }
+        body { background-color: #f0f4ff; }
+        .navbar { background-color: #0d6efd !important; }
+        h1 { color: #0d6efd; }
+        footer { background-color: #0d6efd !important; }
+        .btn-custom { background-color: #0d6efd; color: white; border: none; }
+        .btn-custom:hover { background-color: #0b5ed7; color: white; }
     </style>
 </head>
 <body>
 
-    <!-- НАВИГАЦИЯ -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <nav class="navbar navbar-expand-lg navbar-dark">
         <div class="container">
             <a class="navbar-brand" href="index.html">Перевёрнутый класс</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
@@ -30,15 +34,39 @@
         </div>
     </nav>
 
-    <!-- КОНТЕНТ РАЗДЕЛА -->
     <div class="container mt-5">
         <h1 class="mb-4">Теория</h1>
-        <p>Здесь будут учебные материалы, лекции и конспекты.</p>
-        <a href="index.html" class="btn btn-secondary mt-3">← Назад на главную</a>
+        <p class="lead">Изучай учебные материалы, лекции и конспекты в удобном темпе.</p>
+        <div class="row mt-4">
+            <div class="col-md-4 mb-3">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <h5 class="card-title text-primary">Видеолекции</h5>
+                        <p class="card-text">Смотрите записи занятий в любое удобное время.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <h5 class="card-title text-primary">Конспекты</h5>
+                        <p class="card-text">Краткие и понятные материалы по каждой теме.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <h5 class="card-title text-primary">Полезные ссылки</h5>
+                        <p class="card-text">Дополнительные ресурсы для углублённого изучения.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <a href="index.html" class="btn btn-custom mt-3">← Назад на главную</a>
     </div>
 
-    <!-- ПОДВАЛ -->
-    <footer class="bg-dark text-white text-center py-3 mt-5">
+    <footer class="text-white text-center py-3 mt-5">
         <div class="container">
             <p class="mb-0">&copy; 2026 Перевёрнутый класс. Все права защищены.</p>
         </div>
