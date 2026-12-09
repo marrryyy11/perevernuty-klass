@@ -9,59 +9,19 @@
     <style>
         body { background-color: #f2f3f8; font-family: Arial, sans-serif; color: #34394f; }
         
-        /* Стили для шапки (Navbar) */
-        .navbar-custom {
-            background-color: white;
-            box-shadow: 0 2px 8px #0000000d;
-            padding: 10px 4%;
-        }
-        .navbar-brand-custom {
-            color: #5368bd !important;
-            font-size: 21px;
-            font-weight: bold;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            text-decoration: none;
-        }
+        /* Шапка (Navbar) */
+        .navbar-custom { background-color: white; box-shadow: 0 2px 8px #0000000d; padding: 10px 4%; }
+        .navbar-brand-custom { color: #5368bd !important; font-size: 21px; font-weight: bold; display: flex; align-items: center; gap: 10px; text-decoration: none; }
         .navbar-brand-custom svg { width: 45px; height: 45px; flex-shrink: 0; }
-        
-        /* Ссылки в меню */
-        .nav-link-custom {
-            color: #41465c !important;
-            font-size: 14px;
-            padding: 8px 15px !important;
-        }
-        .nav-link-custom:hover, .nav-link-custom.active {
-            color: #6476d8 !important;
-        }
+        .nav-link-custom { color: #41465c !important; font-size: 14px; padding: 8px 15px !important; }
+        .nav-link-custom:hover, .nav-link-custom.active { color: #6476d8 !important; }
 
-        /* Поле поиска */
-        .search-box {
-            position: relative;
-            display: flex;
-            align-items: center;
-            width: 100%;
-            max-width: 220px;
-        }
-        .search {
-            padding: 8px 35px 8px 15px;
-            border: 1px solid #dfe2ed;
-            border-radius: 20px;
-            outline: none;
-            width: 100%;
-            font-size: 14px;
-        }
-        .search-icon {
-            position: absolute;
-            right: 12px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: #6478df;
-            pointer-events: none;
-        }
+        /* Поиск (Лупа строго внутри) */
+        .search-box { position: relative; display: flex; align-items: center; width: 100%; max-width: 220px; }
+        .search { padding: 8px 35px 8px 15px; border: 1px solid #dfe2ed; border-radius: 20px; outline: none; width: 100%; font-size: 14px; }
+        .search-icon { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: #6478df; pointer-events: none; }
 
-        /* Остальные стили (Hero, Карточки, Подвал) остаются без изменений */
+        /* Остальной дизайн */
         .hero { padding: 45px 6%; }
         .hero h1 { color: #5266bd; font-size: 32px; }
         .hero p { color: #747991; line-height: 1.6; }
@@ -73,37 +33,27 @@
         .card-custom p { color: #777d91; line-height: 1.5; font-size: 14px; }
         .progress-custom { height: 7px; background: #ececf5; border-radius: 10px; margin: 18px 0 12px; }
         .progress-custom span { display: block; height: 100%; width: 65%; background: #8873d6; border-radius: 10px; }
-        .card-custom a { color: #6375ce; font-weight: bold; text-decoration: none; }
+        .card-custom a, .btn-link-custom { color: #6375ce; font-weight: bold; text-decoration: none; }
         footer { background: white; color: #85899a; padding: 25px; text-align: center; margin-top: 50px; }
     </style>
 </head>
 <body>
 
-    <!-- ШАПКА С БУРГЕР-МЕНЮ -->
+    <!-- ШАПКА -->
     <nav class="navbar navbar-expand-lg navbar-custom">
         <div class="container-fluid">
-            <!-- Логотип -->
             <a class="navbar-brand-custom" href="index.html">
                 <svg viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <linearGradient id="logoGradient" x1="0" y1="1" x2="1" y2="0">
-                            <stop offset="0%" stop-color="#6559c7"/>
-                            <stop offset="100%" stop-color="#35bfd0"/>
-                        </linearGradient>
-                    </defs>
+                    <defs><linearGradient id="logoGradient" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stop-color="#6559c7"/><stop offset="100%" stop-color="#35bfd0"/></linearGradient></defs>
                     <path d="M10 7 V41 H43 V8 H29" fill="none" stroke="url(#logoGradient)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
                     <circle cx="26" cy="25" r="11" fill="none" stroke="url(#logoGradient)" stroke-width="4"/>
                     <path d="M23 19 L32 25 L23 31 Z" fill="#655fc4"/>
                 </svg>
                 <span>Перевёрнутый класс</span>
             </a>
-
-            <!-- Кнопка-бургер (появляется на телефоне) -->
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
-
-            <!-- Сворачиваемое меню и поиск -->
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
                     <li class="nav-item"><a class="nav-link-custom active" href="index.html">Главная</a></li>
@@ -113,14 +63,10 @@
                     <li class="nav-item"><a class="nav-link-custom" href="community.html">Сообщество</a></li>
                     <li class="nav-item"><a class="nav-link-custom" href="feedback.html">Обратная связь</a></li>
                 </ul>
-                <!-- Поиск -->
                 <div class="search-box d-flex ms-lg-3 mt-3 mt-lg-0">
                     <input class="search" type="search" placeholder="Поиск...">
                     <span class="search-icon">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                            <circle cx="10.5" cy="10.5" r="6.5"/>
-                            <path d="m16 16 5 5"/>
-                        </svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
                     </span>
                 </div>
             </div>
@@ -140,7 +86,6 @@
     <main class="content container pb-5">
         <h2 class="mb-4" style="color: #5266bd;">Разделы обучения</h2>
         <div class="row g-4">
-            <!-- Карточка 1 -->
             <div class="col-md-6 col-lg-4">
                 <div class="card-custom h-100">
                     <div class="card-line"></div>
@@ -148,13 +93,10 @@
                         <h2>Теория</h2>
                         <p>Изучай учебные материалы и знакомься с новыми темами.</p>
                         <div class="progress-custom"><span></span></div>
-                        <button type="button" class="btn btn-link p-0 text-decoration-none fw-bold" style="color: #6375ce;" data-bs-toggle="modal" data-bs-target="#theoryModal">
-                            Перейти →
-                        </button>
+                        <button type="button" class="btn btn-link p-0 btn-link-custom" data-bs-toggle="modal" data-bs-target="#theoryModal">Перейти →</button>
                     </div>
                 </div>
             </div>
-            <!-- Карточка 2 -->
             <div class="col-md-6 col-lg-4">
                 <div class="card-custom h-100">
                     <div class="card-line"></div>
@@ -166,7 +108,6 @@
                     </div>
                 </div>
             </div>
-            <!-- Карточка 3 -->
             <div class="col-md-6 col-lg-4">
                 <div class="card-custom h-100">
                     <div class="card-line"></div>
@@ -178,7 +119,6 @@
                     </div>
                 </div>
             </div>
-            <!-- Карточка 4 -->
             <div class="col-md-6 col-lg-4">
                 <div class="card-custom h-100">
                     <div class="card-line"></div>
@@ -190,7 +130,6 @@
                     </div>
                 </div>
             </div>
-            <!-- Карточка 5 -->
             <div class="col-md-6 col-lg-4">
                 <div class="card-custom h-100">
                     <div class="card-line"></div>
@@ -207,26 +146,19 @@
 
     <!-- ПОДВАЛ -->
     <footer>
-        <div class="container">
-            <p class="mb-0">© 2026 «Перевёрнутый класс»</p>
-        </div>
+        <div class="container"><p class="mb-0">© 2026 «Перевёрнутый класс»</p></div>
     </footer>
 
     <!-- МОДАЛЬНОЕ ОКНО -->
-    <div class="modal fade" id="theoryModal" tabindex="-1" aria-labelledby="theoryModalLabel" aria-hidden="true">
+    <div class="modal fade" id="theoryModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="theoryModalLabel">О разделе «Теория»</h5>
+                    <h5 class="modal-title">О разделе «Теория»</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
                     <p>Здесь вы найдете все необходимые лекции, презентации и дополнительные материалы для самостоятельного изучения перед занятием.</p>
-                    <ul>
-                        <li>Видеолекции</li>
-                        <li>Конспекты</li>
-                        <li>Полезные ссылки</li>
-                    </ul>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
