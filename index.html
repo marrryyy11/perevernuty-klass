@@ -8,13 +8,29 @@
     <link rel="stylesheet" href="style.css">
     <style>
         html, body { height: 100%; }
-        body { display: flex; flex-direction: column; }
+        body { display: flex; flex-direction: column; background-color: #f2f3f8; font-family: Arial, sans-serif; color: #34394f; }
         main { flex: 1 0 auto; }
-        footer { flex-shrink: 0; }
+        footer { flex-shrink: 0; background: white; color: #85899a; padding: 25px; text-align: center; }
 
-        /* --- ИСПРАВЛЕНИЕ ШАПКИ ДЛЯ ТЕЛЕФОНА --- */
+        /* --- ШАПКА --- */
+        .navbar-custom { background-color: white; box-shadow: 0 2px 8px #0000000d; padding: 10px 4%; }
+        .navbar-brand-custom { color: #5368bd !important; font-size: 21px; font-weight: bold; display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .navbar-brand-custom img { width: 45px; height: 45px; object-fit: contain; flex-shrink: 0; }
+        .nav-link-custom { color: #41465c !important; font-size: 14px; padding: 8px 15px !important; }
+        .nav-link-custom:hover, .nav-link-custom.active { color: #6476d8 !important; }
+
+        /* --- ПОИСК --- */
+        .search-container { position: relative; display: flex; align-items: center; width: 100%; max-width: 220px; }
+        .search-input { width: 100%; padding: 8px 35px 8px 15px; border: 1px solid #dfe2ed; border-radius: 20px; outline: none; font-size: 14px; background-color: white; }
+        .search-input:focus { border-color: #6478df; }
+        .search-icon { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: #6478df; pointer-events: none; display: flex; align-items: center; justify-content: center; }
+
+        /* --- ИСПРАВЛЕНИЕ ДЛЯ ТЕЛЕФОНА (ЧТОБЫ БУРГЕР БЫЛ СПРАВА) --- */
         @media (max-width: 991px) {
-            /* Делаем меню всплывающим (поверх контента) */
+            /* Уменьшаем лого и текст, чтобы поместился бургер */
+            .navbar-brand-custom img { width: 35px; height: 35px; }
+            .navbar-brand-custom span { font-size: 16px; }
+            
             .navbar-collapse {
                 position: absolute;
                 top: 100%;
@@ -26,43 +42,47 @@
                 padding: 15px;
                 border-top: 1px solid #eee;
             }
-            /* Выравниваем поле поиска на мобильном */
-            .search-container {
-                max-width: 100%;
-                margin-top: 10px;
-            }
-            /* Выравниваем пункты меню по левому краю для удобства */
-            .navbar-nav {
-                text-align: left;
-            }
+            .search-container { max-width: 100%; margin-top: 10px; }
+            .navbar-nav { text-align: left; }
         }
+
+        /* --- ОСТАЛЬНОЙ ДИЗАЙН --- */
+        .hero { padding: 45px 6%; }
+        .hero h1 { color: #5266bd; font-size: 32px; }
+        .hero p { color: #747991; line-height: 1.6; }
+        .card-custom { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 3px 12px #0000000b; border: none; transition: transform 0.2s; height: 100%; }
+        .card-custom:hover { transform: translateY(-5px); }
+        .card-line { height: 7px; background: linear-gradient(90deg, #6478df, #53cbd5); }
+        .card-content { padding: 22px; }
+        .card-custom h2 { font-size: 19px; color: #4d5fb4; }
+        .card-custom p { color: #777d91; line-height: 1.5; font-size: 14px; }
+        .progress-custom { height: 7px; background: #ececf5; border-radius: 10px; margin: 18px 0 12px; }
+        .progress-custom span { display: block; height: 100%; width: 65%; background: #8873d6; border-radius: 10px; }
+        .card-custom a, .btn-link-custom { color: #6375ce; font-weight: bold; text-decoration: none; }
     </style>
 </head>
 <body>
 
     <nav class="navbar navbar-expand-lg navbar-custom position-relative">
-        <div class="container-fluid">
+        <div class="container-fluid px-0">
             <!-- Логотип -->
-            <a class="navbar-brand-custom" href="index.html">
+            <a class="navbar-brand-custom me-auto" href="index.html">
                 <img src="logo.jpg" alt="Логотип" onerror="this.style.display='none'">
                 <span>Перевёрнутый класс</span>
             </a>
 
-            <!-- ГРУППА ЭЛЕМЕНТОВ СПРАВА (ПОИСК + БУРГЕР) -->
-            <div class="d-flex align-items-center ms-auto order-lg-last">
-                <!-- Поле поиска (скрыто на мобильном, показывается в меню) -->
-                <div class="search-container d-none d-lg-flex me-3">
-                    <input class="search-input" type="search" placeholder="Поиск...">
-                    <span class="search-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></span>
-                </div>
-                
-                <!-- КНОПКА БУРГЕР (справа, где вы нарисовали галочку) -->
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
+            <!-- Поиск на ПК -->
+            <div class="search-container d-none d-lg-flex me-3">
+                <input class="search-input" type="search" placeholder="Поиск...">
+                <span class="search-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></span>
             </div>
+            
+            <!-- Кнопка бургера (справа) -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
 
-            <!-- ВЫПАДАЮЩЕЕ МЕНЮ -->
+            <!-- Меню -->
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
                     <li class="nav-item"><a class="nav-link-custom active" href="index.html">Главная</a></li>
@@ -73,7 +93,7 @@
                     <li class="nav-item"><a class="nav-link-custom" href="feedback.html">Обратная связь</a></li>
                 </ul>
                 
-                <!-- Поиск на мобильном (появляется внутри бургер-меню) -->
+                <!-- Поиск на телефоне -->
                 <div class="search-container d-flex d-lg-none mt-3">
                     <input class="search-input" type="search" placeholder="Поиск...">
                     <span class="search-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></span>
@@ -82,7 +102,7 @@
         </div>
     </nav>
 
-    <!-- HERO (Основной контент) -->
+    <!-- HERO -->
     <section class="hero">
         <div class="container">
             <h1 id="main-title">Добро пожаловать!</h1>
@@ -91,10 +111,10 @@
         </div>
     </section>
 
+    <!-- КАРТОЧКИ -->
     <main class="content container pb-5">
         <h2 class="mb-4" style="color: #5266bd;">Разделы обучения</h2>
         <div class="row g-4">
-            <!-- Карточки -->
             <div class="col-md-6 col-lg-4">
                 <div class="card-custom h-100">
                     <div class="card-line"></div>
@@ -155,7 +175,7 @@
 
     <footer><div class="container"><p class="mb-0">© 2026 «Перевёрнутый класс»</p></div></footer>
 
-    <!-- Модальное окно -->
+    <!-- МОДАЛЬНОЕ ОКНО -->
     <div class="modal fade" id="theoryModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
