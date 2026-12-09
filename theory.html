@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Теория - Перевёрнутый класс</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
     <style>
         body { background-color: #f2f3f8; font-family: Arial, sans-serif; color: #34394f; }
         .navbar-custom { background-color: white; box-shadow: 0 2px 8px #0000000d; padding: 10px 4%; }
@@ -13,15 +12,20 @@
         .navbar-brand-custom svg { width: 45px; height: 45px; flex-shrink: 0; }
         .nav-link-custom { color: #41465c !important; font-size: 14px; padding: 8px 15px !important; }
         .nav-link-custom:hover, .nav-link-custom.active { color: #6476d8 !important; }
-        .search-box { position: relative; display: flex; align-items: center; width: 100%; max-width: 220px; }
-        .search { padding: 8px 35px 8px 15px; border: 1px solid #dfe2ed; border-radius: 20px; outline: none; width: 100%; font-size: 14px; }
-        .search-icon { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: #6478df; pointer-events: none; }
+        
+        .search-container { position: relative; display: flex; align-items: center; width: 100%; max-width: 220px; }
+        .search-input { width: 100%; padding: 8px 35px 8px 15px; border: 1px solid #dfe2ed; border-radius: 20px; outline: none; font-size: 14px; background-color: white; }
+        .search-input:focus { border-color: #6478df; }
+        .search-icon { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: #6478df; pointer-events: none; display: flex; align-items: center; justify-content: center; }
+
+        .content-card { background: white; border-radius: 12px; padding: 25px; box-shadow: 0 3px 12px #0000000b; margin-bottom: 20px; height: 100%; }
+        .content-card h4 { color: #4d5fb4; font-size: 20px; margin-bottom: 15px; }
+        .content-card p { color: #777d91; line-height: 1.6; }
         footer { background: white; color: #85899a; padding: 25px; text-align: center; margin-top: 50px; }
     </style>
 </head>
 <body>
 
-    <!-- ШАПКА -->
     <nav class="navbar navbar-expand-lg navbar-custom">
         <div class="container-fluid">
             <a class="navbar-brand-custom" href="index.html">
@@ -33,9 +37,7 @@
                 </svg>
                 <span>Перевёрнутый класс</span>
             </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
                     <li class="nav-item"><a class="nav-link-custom" href="index.html">Главная</a></li>
@@ -45,26 +47,45 @@
                     <li class="nav-item"><a class="nav-link-custom" href="community.html">Сообщество</a></li>
                     <li class="nav-item"><a class="nav-link-custom" href="feedback.html">Обратная связь</a></li>
                 </ul>
-                <div class="search-box d-flex ms-lg-3 mt-3 mt-lg-0">
-                    <input class="search" type="search" placeholder="Поиск...">
-                    <span class="search-icon">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
-                    </span>
+                <div class="search-container d-flex ms-lg-3 mt-3 mt-lg-0">
+                    <input class="search-input" type="search" placeholder="Поиск...">
+                    <span class="search-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></span>
                 </div>
             </div>
         </div>
     </nav>
 
-    <!-- КОНТЕНТ -->
     <main class="container mt-5 mb-5">
-        <h1 style="color: #5266bd;">Теория</h1>
-        <p class="lead">Изучай учебные материалы и знакомься с новыми темами.</p>
-        <a href="index.html" class="btn" style="background: #6478df; color: white;">← Назад на главную</a>
+        <h1 style="color: #5266bd;" class="mb-3">Теория</h1>
+        <p class="lead mb-4">Изучай учебные материалы и знакомься с новыми темами.</p>
+        
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="content-card">
+                    <h4>Видеолекции</h4>
+                    <p>Смотрите записи занятий в любое удобное время. Все лекции доступны в личном кабинете и разбиты по темам для удобства.</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="content-card">
+                    <h4>Конспекты и презентации</h4>
+                    <p>Краткие и понятные материалы по каждой теме для быстрого повторения. Скачивайте презентации и сохраняйте их для подготовки.</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="content-card">
+                    <h4>Полезные ссылки</h4>
+                    <p>Дополнительные ресурсы для углублённого изучения предмета: статьи, книги, интерактивные тренажёры.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mt-4">
+            <a href="index.html" class="btn" style="background: #6478df; color: white;">← Назад на главную</a>
+        </div>
     </main>
 
-    <footer>
-        <div class="container"><p class="mb-0">© 2026 «Перевёрнутый класс»</p></div>
-    </footer>
+    <footer><div class="container"><p class="mb-0">© 2026 «Перевёрнутый класс»</p></div></footer>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
