@@ -6,170 +6,242 @@
     <title>Перевёрнутый класс</title>
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Ваш оригинальный style.css -->
+    <link rel="stylesheet" href="style.css">
+
     <style>
-        body { background-color: #f8f9fa; }
-        .hero-section { background-color: #e9ecef; }
-        .card { transition: transform 0.2s; }
-        .card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        /* Небольшие правки, чтобы Bootstrap не ломал ваш дизайн */
+        body { background-color: #f2f3f8; font-family: Arial, sans-serif; color: #34394f; }
+        
+        /* Шапка */
+        header {
+            background: white;
+            box-shadow: 0 2px 8px #0000000d;
+            padding: 15px 4%;
+        }
+        .logo { color: #5368bd; font-size: 21px; font-weight: bold; text-decoration: none; }
+        .logo svg { width: 45px; height: 45px; flex-shrink: 0; }
+        
+        /* Навигация */
+        .nav-link-custom {
+            color: #41465c;
+            font-size: 14px;
+            text-decoration: none;
+            padding: 0 10px;
+        }
+        .nav-link-custom:hover, .nav-link-custom.active { color: #6476d8; }
+        
+        /* Поиск */
+        .search-box { position: relative; display: flex; align-items: center; max-width: 200px; }
+        .search {
+            padding: 10px 40px 10px 14px;
+            border: 1px solid #dfe2ed;
+            border-radius: 20px;
+            outline: none;
+            width: 100%;
+        }
+        .search-icon {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #6478df;
+            pointer-events: none;
+        }
+
+        /* Hero */
+        .hero { padding: 45px 6%; }
+        .hero h1 { color: #5266bd; font-size: 32px; }
+        .hero p { color: #747991; line-height: 1.6; }
+
+        /* Карточки */
+        .card-custom {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 3px 12px #0000000b;
+            border: none;
+            transition: transform 0.2s;
+            height: 100%;
+        }
+        .card-custom:hover { transform: translateY(-5px); }
+        .card-line { height: 7px; background: linear-gradient(90deg, #6478df, #53cbd5); }
+        .card-content { padding: 22px; }
+        .card-custom h2 { font-size: 19px; color: #4d5fb4; }
+        .card-custom p { color: #777d91; line-height: 1.5; font-size: 14px; }
+        .progress-custom { height: 7px; background: #ececf5; border-radius: 10px; margin: 18px 0 12px; }
+        .progress-custom span { display: block; height: 100%; width: 65%; background: #8873d6; border-radius: 10px; }
+        .card-custom a { color: #6375ce; font-weight: bold; text-decoration: none; }
+
+        /* Форма */
+        form input, form textarea {
+            border: 1px solid #dfe2ed;
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 14px;
+        }
+        form button {
+            background: #6478df;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 20px;
+            font-size: 14px;
+        }
+
+        /* Подвал */
+        footer {
+            background: white;
+            color: #85899a;
+            padding: 25px;
+            text-align: center;
+            margin-top: 50px;
+        }
     </style>
 </head>
 <body>
 
-    <!-- НАВИГАЦИЯ (Navbar) -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-        <div class="container">
-            <a class="navbar-brand" href="index.html">Перевёрнутый класс</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link active" href="index.html">Главная</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#sections">Разделы</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#feedback">Обратная связь</a></li>
-                </ul>
+    <!-- ШАПКА -->
+    <header>
+        <div class="container-fluid">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+                <!-- Логотип (SVG, идентичен вашей картинке) -->
+                <a href="index.html" class="logo d-flex align-items-center gap-2 text-decoration-none">
+                    <svg viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg" style="width: 45px; height: 45px; flex-shrink: 0;">
+                        <defs>
+                            <linearGradient id="logoGradient" x1="0" y1="1" x2="1" y2="0">
+                                <stop offset="0%" stop-color="#6559c7"/>
+                                <stop offset="100%" stop-color="#35bfd0"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M10 7 V41 H43 V8 H29"
+                              fill="none" stroke="url(#logoGradient)"
+                              stroke-width="5" stroke-linecap="round"
+                              stroke-linejoin="round"/>
+                        <circle cx="26" cy="25" r="11"
+                                fill="none" stroke="url(#logoGradient)" stroke-width="4"/>
+                        <path d="M23 19 L32 25 L23 31 Z" fill="#655fc4"/>
+                    </svg>
+                    <span>Перевёрнутый класс</span>
+                </a>
+
+                <!-- Правая часть: меню и поиск -->
+                <div class="d-flex flex-wrap align-items-center gap-4 flex-grow-1 justify-content-end">
+                    <nav class="d-flex flex-wrap gap-3">
+                        <a href="index.html" class="nav-link-custom active">Главная</a>
+                        <a href="theory.html" class="nav-link-custom">Теория</a>
+                        <a href="practice.html" class="nav-link-custom">Практика</a>
+                        <a href="calendar.html" class="nav-link-custom">Календарь</a>
+                        <a href="community.html" class="nav-link-custom">Сообщество</a>
+                        <a href="feedback.html" class="nav-link-custom">Обратная связь</a>
+                    </nav>
+                    <div class="search-box">
+                        <input class="search" type="search" placeholder="Поиск...">
+                        <span class="search-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24"
+                                 fill="none" stroke="currentColor"
+                                 stroke-width="2" stroke-linecap="round">
+                                <circle cx="10.5" cy="10.5" r="6.5"/>
+                                <path d="m16 16 5 5"/>
+                            </svg>
+                        </span>
+                    </div>
+                </div>
             </div>
         </div>
-    </nav>
+    </header>
 
-    <!-- ГЛАВНЫЙ ЭКРАН (Hero) -->
-    <div class="hero-section text-center py-5">
+    <!-- HERO -->
+    <section class="hero">
         <div class="container">
-            <h1 class="display-4 fw-bold">Добро пожаловать!</h1>
-            <p class="lead text-muted mb-4">Образовательная платформа «Перевёрнутый класс»</p>
-            <p class="fs-5">Изучай теорию самостоятельно, выполняй задания и развивай свои знания!</p>
-            <a href="#sections" class="btn btn-primary btn-lg mt-3">Начать обучение</a>
+            <h1 id="main-title">Добро пожаловать!</h1>
+            <p>Образовательная платформа «Перевёрнутый класс»</p>
+            <p>Изучай теорию самостоятельно, выполняй задания и развивай свои знания!</p>
         </div>
-    </div>
+    </section>
 
-    <!-- РАЗДЕЛЫ ОБУЧЕНИЯ (Cards & Grid) -->
-    <div class="container mt-5" id="sections">
-        <h2 class="text-center mb-4">Разделы обучения</h2>
-        <div class="row">
-            
+    <!-- КАРТОЧКИ -->
+    <main class="content container pb-5">
+        <h2 class="mb-4" style="color: #5266bd;">Разделы обучения</h2>
+        <div class="row g-4">
             <!-- Карточка 1: Теория (с модальным окном) -->
-            <div class="col-md-6 col-lg-4 mb-4">
-                <div class="card h-100 shadow-sm">
-                    <div class="card-body d-flex flex-column">
-                        <h5 class="card-title text-primary">Теория</h5>
-                        <p class="card-text flex-grow-1">Изучай учебные материалы и знакомься с новыми темами.</p>
-                        <!-- Кнопка для вызова модального окна (интерактив) -->
-                        <button type="button" class="btn btn-outline-primary mt-auto" data-bs-toggle="modal" data-bs-target="#theoryModal">
-                            Подробнее
+            <div class="col-md-6 col-lg-4">
+                <div class="card-custom h-100">
+                    <div class="card-line"></div>
+                    <div class="card-content">
+                        <h2>Теория</h2>
+                        <p>Изучай учебные материалы и знакомься с новыми темами.</p>
+                        <div class="progress-custom"><span></span></div>
+                        <button type="button" class="btn btn-link p-0 text-decoration-none fw-bold" style="color: #6375ce;" data-bs-toggle="modal" data-bs-target="#theoryModal">
+                            Перейти →
                         </button>
                     </div>
                 </div>
             </div>
-
-            <!-- Карточка 2: Практика -->
-            <div class="col-md-6 col-lg-4 mb-4">
-                <div class="card h-100 shadow-sm">
-                    <div class="card-body d-flex flex-column">
-                        <h5 class="card-title text-success">Практика</h5>
-                        <p class="card-text flex-grow-1">Закрепляй знания с помощью заданий и упражнений.</p>
-                        <!-- Ссылка на реальную страницу -->
-                        <a href="practice.html" class="btn btn-success mt-auto">Перейти →</a>
+            <!-- Карточка 2 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card-custom h-100">
+                    <div class="card-line"></div>
+                    <div class="card-content">
+                        <h2>Практика</h2>
+                        <p>Закрепляй знания с помощью заданий и упражнений.</p>
+                        <div class="progress-custom"><span></span></div>
+                        <a href="practice.html">Перейти →</a>
                     </div>
                 </div>
             </div>
-
-            <!-- Карточка 3: Календарь -->
-            <div class="col-md-6 col-lg-4 mb-4">
-                <div class="card h-100 shadow-sm">
-                    <div class="card-body d-flex flex-column">
-                        <h5 class="card-title text-warning">Календарь</h5>
-                        <p class="card-text flex-grow-1">Следи за занятиями, событиями и важными датами.</p>
-                        <!-- Ссылка на реальную страницу -->
-                        <a href="calendar.html" class="btn btn-warning text-white mt-auto">Перейти →</a>
+            <!-- Карточка 3 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card-custom h-100">
+                    <div class="card-line"></div>
+                    <div class="card-content">
+                        <h2>Календарь</h2>
+                        <p>Следи за занятиями, событиями и важными датами.</p>
+                        <div class="progress-custom"><span></span></div>
+                        <a href="calendar.html">Перейти →</a>
                     </div>
                 </div>
             </div>
-
-            <!-- Карточка 4: Сообщество -->
-            <div class="col-md-6 col-lg-4 mb-4">
-                <div class="card h-100 shadow-sm">
-                    <div class="card-body d-flex flex-column">
-                        <h5 class="card-title text-info">Сообщество</h5>
-                        <p class="card-text flex-grow-1">Общайся, делись идеями и учись вместе с другими.</p>
-                        <!-- Ссылка на реальную страницу -->
-                        <a href="community.html" class="btn btn-info text-white mt-auto">Перейти →</a>
+            <!-- Карточка 4 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card-custom h-100">
+                    <div class="card-line"></div>
+                    <div class="card-content">
+                        <h2>Сообщество</h2>
+                        <p>Общайся, делись идеями и учись вместе с другими.</p>
+                        <div class="progress-custom"><span></span></div>
+                        <a href="community.html">Перейти →</a>
                     </div>
                 </div>
             </div>
-
-            <!-- Карточка 5: Обратная связь -->
-            <div class="col-md-6 col-lg-4 mb-4">
-                <div class="card h-100 shadow-sm">
-                    <div class="card-body d-flex flex-column">
-                        <h5 class="card-title text-danger">Обратная связь</h5>
-                        <p class="card-text flex-grow-1">Оставляй отзывы, задавай вопросы и делись своими предложениями.</p>
-                        <!-- Прокрутка к форме внизу страницы -->
-                        <a href="#feedback" class="btn btn-danger mt-auto">Перейти →</a>
+            <!-- Карточка 5 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card-custom h-100">
+                    <div class="card-line"></div>
+                    <div class="card-content">
+                        <h2>Обратная связь</h2>
+                        <p>Оставляй отзывы, задавай вопросы и делись своими предложениями.</p>
+                        <div class="progress-custom"><span></span></div>
+                        <a href="feedback.html">Перейти →</a>
                     </div>
                 </div>
-            </div>
-
-        </div>
-    </div>
-
-    <!-- ТАБЫ (Tabs) для дополнительного интерактива -->
-    <div class="container mt-5">
-        <h2 class="text-center mb-4">Как это работает?</h2>
-        <ul class="nav nav-tabs justify-content-center" id="myTab" role="tablist">
-            <li class="nav-item" role="presentation">
-                <button class="nav-link active" id="student-tab" data-bs-toggle="tab" data-bs-target="#student" type="button" role="tab">Для студентов</button>
-            </li>
-            <li class="nav-item" role="presentation">
-                <button class="nav-link" id="teacher-tab" data-bs-toggle="tab" data-bs-target="#teacher" type="button" role="tab">Для преподавателей</button>
-            </li>
-        </ul>
-        <div class="tab-content border border-top-0 p-4 bg-white" id="myTabContent">
-            <div class="tab-pane fade show active" id="student" role="tabpanel">
-                <p>Вы изучаете теорию дома в удобном темпе, а на занятии задаете вопросы и отрабатываете практические навыки с преподавателем.</p>
-            </div>
-            <div class="tab-pane fade" id="teacher" role="tabpanel">
-                <p>Вы предоставляете материалы для самостоятельного изучения, а время на уроке посвящаете разбору сложных вопросов и практическим заданиям.</p>
             </div>
         </div>
-    </div>
+    </main>
 
-    <!-- ФОРМА ОБРАТНОЙ СВЯЗИ -->
-    <div class="container mt-5 mb-5" id="feedback">
-        <h2 class="text-center mb-4">Обратная связь</h2>
-        <div class="row justify-content-center">
-            <div class="col-md-8 col-lg-6">
-                <form class="p-4 border rounded bg-white shadow-sm">
-                    <div class="mb-3">
-                        <label for="nameInput" class="form-label">Ваше имя</label>
-                        <input type="text" class="form-control" id="nameInput" placeholder="Иван Иванов">
-                    </div>
-                    <div class="mb-3">
-                        <label for="emailInput" class="form-label">Email</label>
-                        <input type="email" class="form-control" id="emailInput" placeholder="name@example.com">
-                    </div>
-                    <div class="mb-3">
-                        <label for="messageInput" class="form-label">Сообщение</label>
-                        <textarea class="form-control" id="messageInput" rows="3" placeholder="Ваш вопрос или отзыв..."></textarea>
-                    </div>
-                    <button type="submit" class="btn btn-primary w-100">Отправить</button>
-                </form>
-            </div>
-        </div>
-    </div>
-
-    <!-- ПОДВАЛ (Footer) - ИСПРАВЛЕН ГОД -->
-    <footer class="bg-dark text-white text-center py-3 mt-auto">
+    <!-- ПОДВАЛ -->
+    <footer>
         <div class="container">
-            <p class="mb-0">&copy; 2026 Перевёрнутый класс. Все права защищены.</p>
+            <p class="mb-0">© 2026 «Перевёрнутый класс»</p>
         </div>
     </footer>
 
-    <!-- МОДАЛЬНОЕ ОКНО (Modal) для карточки "Теория" -->
+    <!-- МОДАЛЬНОЕ ОКНО (для демонстрации интерактивности) -->
     <div class="modal fade" id="theoryModal" tabindex="-1" aria-labelledby="theoryModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="theoryModalLabel">О разделе "Теория"</h5>
+                    <h5 class="modal-title" id="theoryModalLabel">О разделе «Теория»</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
@@ -182,14 +254,13 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
-                    <!-- Ссылка на реальную страницу теории -->
-                    <a href="theory.html" class="btn btn-primary">Перейти к материалам</a>
+                    <a href="theory.html" class="btn btn-primary" style="background: #6478df; border: none;">Перейти к материалам</a>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Bootstrap JS Bundle -->
+    <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
