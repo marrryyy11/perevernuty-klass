@@ -11,18 +11,58 @@
         body { display: flex; flex-direction: column; }
         main { flex: 1 0 auto; }
         footer { flex-shrink: 0; }
+
+        /* --- ИСПРАВЛЕНИЕ ШАПКИ ДЛЯ ТЕЛЕФОНА --- */
+        @media (max-width: 991px) {
+            /* Делаем меню всплывающим (поверх контента) */
+            .navbar-collapse {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background-color: white;
+                z-index: 1000;
+                box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+                padding: 15px;
+                border-top: 1px solid #eee;
+            }
+            /* Выравниваем поле поиска на мобильном */
+            .search-container {
+                max-width: 100%;
+                margin-top: 10px;
+            }
+            /* Выравниваем пункты меню по левому краю для удобства */
+            .navbar-nav {
+                text-align: left;
+            }
+        }
     </style>
 </head>
 <body>
 
-    <nav class="navbar navbar-expand-lg navbar-custom">
+    <nav class="navbar navbar-expand-lg navbar-custom position-relative">
         <div class="container-fluid">
+            <!-- Логотип -->
             <a class="navbar-brand-custom" href="index.html">
-                <!-- ИСПРАВЛЕНО НА logo.jpg -->
                 <img src="logo.jpg" alt="Логотип" onerror="this.style.display='none'">
                 <span>Перевёрнутый класс</span>
             </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button>
+
+            <!-- ГРУППА ЭЛЕМЕНТОВ СПРАВА (ПОИСК + БУРГЕР) -->
+            <div class="d-flex align-items-center ms-auto order-lg-last">
+                <!-- Поле поиска (скрыто на мобильном, показывается в меню) -->
+                <div class="search-container d-none d-lg-flex me-3">
+                    <input class="search-input" type="search" placeholder="Поиск...">
+                    <span class="search-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></span>
+                </div>
+                
+                <!-- КНОПКА БУРГЕР (справа, где вы нарисовали галочку) -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+
+            <!-- ВЫПАДАЮЩЕЕ МЕНЮ -->
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
                     <li class="nav-item"><a class="nav-link-custom active" href="index.html">Главная</a></li>
@@ -32,7 +72,9 @@
                     <li class="nav-item"><a class="nav-link-custom" href="community.html">Сообщество</a></li>
                     <li class="nav-item"><a class="nav-link-custom" href="feedback.html">Обратная связь</a></li>
                 </ul>
-                <div class="search-container d-flex ms-lg-3 mt-3 mt-lg-0">
+                
+                <!-- Поиск на мобильном (появляется внутри бургер-меню) -->
+                <div class="search-container d-flex d-lg-none mt-3">
                     <input class="search-input" type="search" placeholder="Поиск...">
                     <span class="search-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></span>
                 </div>
@@ -40,6 +82,7 @@
         </div>
     </nav>
 
+    <!-- HERO (Основной контент) -->
     <section class="hero">
         <div class="container">
             <h1 id="main-title">Добро пожаловать!</h1>
@@ -51,6 +94,7 @@
     <main class="content container pb-5">
         <h2 class="mb-4" style="color: #5266bd;">Разделы обучения</h2>
         <div class="row g-4">
+            <!-- Карточки -->
             <div class="col-md-6 col-lg-4">
                 <div class="card-custom h-100">
                     <div class="card-line"></div>
@@ -111,6 +155,7 @@
 
     <footer><div class="container"><p class="mb-0">© 2026 «Перевёрнутый класс»</p></div></footer>
 
+    <!-- Модальное окно -->
     <div class="modal fade" id="theoryModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
@@ -128,6 +173,7 @@
             </div>
         </div>
     </div>
+    
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
